@@ -5797,7 +5797,9 @@ function devId(){ if(__did) return __did; let id=null; try{ id=localStorage.getI
 const b64u=s=>{ s=s.replace(/[^A-Za-z0-9_\-]/g,"").replace(/-/g,"+").replace(/_/g,"/"); while(s.length%4) s+="="; return Uint8Array.from(atob(s),c=>c.charCodeAt(0)); };
 async function checkCode(code){ try{ const k=await crypto.subtle.importKey("jwk",PUB,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
   return await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(code),new TextEncoder().encode("AE1:"+devId())); }catch(e){ return false; } }
-let __ok=false, __msg="", __hook=false;
+/* FREE_ALL=true → everything open for everyone, no activation code asked. Set to false to bring the paid version back. */
+const FREE_ALL=true;
+let __ok=FREE_ALL, __msg="", __hook=false;
 const HOOK=["🔥 Азаматсыз! 3 уровенди өттүңүз. Калган {n} уровень, Айдоочулар лигасы, дуэль жана 5 мини-оюн толук версияда. Улантуу үчүн толук ачыңыз 👇",
  "🔥 Жарайсыз! 3 деңгейден өттіңіз. Қалған {n} деңгей, Жүргізушілер лигасы, дуэль және 5 мини-ойын толық нұсқада. Жалғастыру үшін толық ашыңыз 👇",
  "🔥 Отлично! Вы прошли 3 уровня. Ещё {n} уровней, Лига водителей, дуэли и 5 мини-игр — в полной версии. Откройте, чтобы продолжить 👇",
